@@ -82,7 +82,7 @@ struct HomeView: View {
                 Spacer()
             }
         }
-        .navigationTitle("幻境pro")
+        .navigationTitle("零境")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {

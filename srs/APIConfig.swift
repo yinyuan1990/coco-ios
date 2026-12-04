@@ -12,26 +12,26 @@ class APIConfig {
     // 基础URL - 可以根据环境切换
     public var baseURL: String {
         #if DEBUG
-        return "https://api.cocoaihj.com" // 开发环境
+        return "https://asccoco.com" // 开发环境
         #else
-        return "https://api.cocoaihj.com" // 生产环境
+        return "https://asccoco.com" // 生产环境
         #endif
     }
     
     
     private var baseWsURL: String {
         #if DEBUG
-        return "wss://ws.cocoaihj.com/native-ws"
+        return "wss://asccoco.com/native-ws"
         #else
-        return "wss://ws.cocoaihj.com/native-ws"
+        return "wss://asccoco.com/native-ws"
         #endif
     }
     
     public var baseStompWsURL: String {
         #if DEBUG
-        return "wss://ws.cocoaihj.com/ws"
+        return "wss://asccoco.com/ws"
         #else
-        return "wss://ws.cocoaihj.com/ws"
+        return "wss://asccoco.com/ws"
         #endif
     }
     

@@ -90,8 +90,8 @@ struct MonitorLoginView: View {
     
     var body: some View {
         ZStack {
-                // 底层垫星空同色，避免任何布局空隙露出系统默认白底
-                Color(red: 0.07, green: 0.04, blue: 0.18)
+                // 底层垫深蓝青底（零境品牌色），避免任何布局空隙露出系统默认白底
+                Color(red: 0.02, green: 0.08, blue: 0.15)
                     .ignoresSafeArea()
                 
                 // ⭐ 2026-08-22 需求：背景换星空光环动图。拿到无水印新素材后回归视频方案：
@@ -99,7 +99,21 @@ struct MonitorLoginView: View {
                 //   AVPlayerLooper 无缝循环。视频本身不做缩放动画，不会再挤出白边。
                 LoginVideoBackground()
                     .ignoresSafeArea()
-                
+
+                // ⭐ 零境品牌配色：在星空视频上叠一层蓝青色调，把旧版紫靛星空重着色为深蓝青，
+                //   与新图标统一（.color 混合只改色相/饱和度，保留星空光环的明暗层次）
+                LinearGradient(
+                    gradient: Gradient(colors: [
+                        Color(red: 0.0, green: 0.62, blue: 0.80),
+                        Color(red: 0.0, green: 0.26, blue: 0.55)
+                    ]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .blendMode(.color)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+
                 // 底部加一层轻微压暗，保证协议/版本等小字在亮色画面上也可读
                 LinearGradient(
                     gradient: Gradient(colors: [Color.clear, Color.black.opacity(0.35)]),
@@ -893,7 +907,7 @@ final class LoginVideoPlayerUIView: UIView {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = UIColor(red: 0.07, green: 0.04, blue: 0.18, alpha: 1)  // 视频渲染前的星空底色
+        backgroundColor = UIColor(red: 0.02, green: 0.08, blue: 0.15, alpha: 1)  // 视频渲染前的深蓝青底色（零境）
         isUserInteractionEnabled = false
         setupPlayer()
     }
